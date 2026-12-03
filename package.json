@@ -1,15 +1,14 @@
 {
-  "name": "@acorny/docs",
+  "name": "@readwise/help-docs",
   "version": "0.1.0",
   "private": true,
   "description": "Acorny public user documentation",
-  "packageManager": "pnpm@11.1.2",
   "type": "module",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build && node ./scripts/inject-structured-data.mjs",
     "preview": "astro preview",
-    "test": "pnpm run build && node --test ./scripts/docs-site.test.mjs ./scripts/inject-structured-data.test.mjs",
+    "test": "pnpm run build && node --test ./scripts/docs-site.test.mjs ./scripts/inject-structured-data.test.mjs ./scripts/git-history.test.mjs",
     "lint": "astro check"
   },
   "devDependencies": {
@@ -21,5 +20,12 @@
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1"
+  },
+  "packageManager": "pnpm@10.28.0",
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "sharp"
+    ]
   }
 }

@@ -1,6 +1,17 @@
 import { defineConfig } from 'astro/config'
 import sitemap from '@astrojs/sitemap'
 import starlight from '@astrojs/starlight'
+import { fileURLToPath } from 'node:url'
+import { hasReliableGitDates } from './scripts/git-history.mjs'
+
+// 浅克隆截断了帮助站历史时，git 给出的页面日期是错的（见 scripts/git-history.mjs），此时宁可不显示。
+// frontmatter 里手写的 lastUpdated 不受影响，Starlight 会照常使用。
+const reliableGitDates = hasReliableGitDates(fileURLToPath(new URL('.', import.meta.url)))
+if (!reliableGitDates) {
+  console.warn(
+    '[help-docs] git history of this directory is truncated (shallow clone) or unavailable: git-based "Last updated" dates are disabled for this build.',
+  )
+}
 
 export default defineConfig({
   site: 'https://docs.acorny.io',
@@ -78,7 +89,7 @@ export default defineConfig({
           },
         },
       ],
-      lastUpdated: true,
+      lastUpdated: reliableGitDates,
       credits: true,
       customCss: ['./src/styles/marktext-docs.css', './src/styles/docs-home.css'],
       sidebar: [
