@@ -3,6 +3,7 @@ import sitemap from '@astrojs/sitemap'
 import starlight from '@astrojs/starlight'
 import { fileURLToPath } from 'node:url'
 import { hasReliableGitDates } from './scripts/git-history.mjs'
+import { rehypeEditorial } from './src/plugins/rehype-editorial.mjs'
 
 // 浅克隆截断了帮助站历史时，git 给出的页面日期是错的（见 scripts/git-history.mjs），此时宁可不显示。
 // frontmatter 里手写的 lastUpdated 不受影响，Starlight 会照常使用。
@@ -16,6 +17,9 @@ if (!reliableGitDates) {
 export default defineConfig({
   site: 'https://docs.acorny.io',
   trailingSlash: 'always',
+  markdown: {
+    rehypePlugins: [rehypeEditorial],
+  },
   integrations: [
     starlight({
       title: { en: 'Acorny Help Center', 'zh-CN': 'Acorny 帮助中心' },
@@ -27,6 +31,28 @@ export default defineConfig({
         zh: { label: '简体中文', lang: 'zh-CN' },
       },
       head: [
+        {
+          tag: 'link',
+          attrs: {
+            rel: 'preconnect',
+            href: 'https://fonts.googleapis.com',
+          },
+        },
+        {
+          tag: 'link',
+          attrs: {
+            rel: 'preconnect',
+            href: 'https://fonts.gstatic.com',
+            crossorigin: true,
+          },
+        },
+        {
+          tag: 'link',
+          attrs: {
+            rel: 'stylesheet',
+            href: 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Lora:wght@400;500&family=Noto+Serif+SC:wght@400;500&display=swap',
+          },
+        },
         {
           tag: 'link',
           attrs: {
@@ -91,7 +117,7 @@ export default defineConfig({
       ],
       lastUpdated: reliableGitDates,
       credits: true,
-      customCss: ['./src/styles/marktext-docs.css', './src/styles/docs-home.css'],
+      customCss: ['./src/styles/editorial-docs.css', './src/styles/editorial-home.css'],
       sidebar: [
         {
           label: 'Getting Started',
@@ -177,8 +203,6 @@ export default defineConfig({
         Header: './src/components/Header.astro',
         Hero: './src/components/docs/HomeHero.astro',
         PageTitle: './src/components/PageTitle.astro',
-        PageSidebar: './src/components/docs/HomePageSidebar.astro',
-        Pagination: './src/components/docs/HomePagePagination.astro',
         MobileMenuFooter: './src/components/MobileMenuFooter.astro',
       },
     }),

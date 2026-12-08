@@ -3,43 +3,82 @@ const { starlightRoute } = Astro.locals
 const hero = starlightRoute.entry.data.hero
 const title = hero?.title ?? starlightRoute.entry.data.title
 const tagline = hero?.tagline ?? starlightRoute.entry.data.description
-
-// The hero chrome (breadcrumb / eyebrow / meta pills) is fixed copy, so it has to
-// be localized per Starlight locale — otherwise the zh homepage shows English
-// chrome wrapped around Chinese title/body. `locale` is the locale key from the
-// config (undefined for the English root, 'zh' for the zh-CN locale).
+const actions = hero?.actions ?? []
 const isZh = starlightRoute.locale === 'zh'
+
 const t = isZh
   ? {
-      homeLabel: '用户文档',
-      homeHref: '/zh/',
-      current: '介绍',
-      eyebrow: '用户文档',
-      meta: ['从网页和阅读工具中捕获', '导入文件与已连接的服务', '用间隔重复复习卡片'],
+      kicker: 'ACORNY 帮助中心',
+      start: '从这里开始',
+      rows: [
+        { number: '01', label: '快速开始', href: '/zh/getting-started/quick-start/' },
+        { number: '02', label: '导入与同步', href: '/zh/import-sync/overview/' },
+        { number: '03', label: '复习与回顾', href: '/zh/review-recall/how-review-works/' },
+      ],
+      foot: '第一次来？',
+      footLink: '从五分钟的快速开始做起',
+      footHref: '/zh/getting-started/quick-start/',
+      meta: ['从网页和阅读工具中捕获', '导入现有的阅读笔记', '用间隔重复复习'],
     }
   : {
-      homeLabel: 'User docs',
-      homeHref: '/',
-      current: 'Introduction',
-      eyebrow: 'User Documentation',
-      meta: [
-        'Capture from web pages and reading tools',
-        'Import files and connected services',
-        'Review recall cards with spaced repetition',
+      kicker: 'ACORNY HELP CENTER',
+      start: 'Start here',
+      rows: [
+        { number: '01', label: 'Quick start', href: '/getting-started/quick-start/' },
+        { number: '02', label: 'Import & sync', href: '/import-sync/overview/' },
+        { number: '03', label: 'Review & recall', href: '/review-recall/how-review-works/' },
       ],
+      foot: 'First time here?',
+      footLink: 'Start with the five-minute setup',
+      footHref: '/getting-started/quick-start/',
+      meta: ['Capture from web pages', 'Import your reading notes', 'Review with spaced repetition'],
     }
 ---
 
 <section class="docs-home-hero" aria-labelledby="docs-home-title">
-  <nav class="docs-home-hero__breadcrumb" aria-label="Breadcrumb">
-    <a href={t.homeHref}>{t.homeLabel}</a>
-    <span aria-hidden="true">/</span>
-    <span aria-current="page">{t.current}</span>
-  </nav>
-  <p class="docs-home-hero__eyebrow">{t.eyebrow}</p>
-  <h1 id="docs-home-title">{title}</h1>
-  {tagline && <p class="docs-home-hero__lead">{tagline}</p>}
-  <ul class="docs-home-hero__meta" role="list">
-    {t.meta.map((item) => <li>{item}</li>)}
-  </ul>
+  <div class="docs-home-hero__lead-col">
+    <p class="docs-home-hero__kicker">{t.kicker}</p>
+    <h1 id="docs-home-title">{title}</h1>
+    {tagline && <p class="docs-home-hero__deck">{tagline}</p>}
+    {
+      actions.length > 0 ? (
+        <ul class="docs-home-hero__actions" role="list">
+          {actions.map((action) => (
+            <li>
+              <a href={action.link}>
+                {action.text}
+                <span aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <ul class="docs-home-hero__meta" role="list">
+          {t.meta.map((item) => <li>{item}</li>)}
+        </ul>
+      )
+    }
+  </div>
+
+  <aside class="docs-home-start" aria-labelledby="docs-home-start-title">
+    <p class="docs-home-start__label" id="docs-home-start-title">{t.start}</p>
+    <ul class="docs-home-start__rows" role="list">
+      {
+        t.rows.map((row) => (
+          <li>
+            <a class="docs-home-start__row" href={row.href}>
+              <span class="num">{row.number}</span>
+              <b>{row.label}</b>
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="docs-home-start__foot">
+      {t.foot} <a href={t.footHref}>{t.footLink} →</a>
+    </p>
+  </aside>
 </section>

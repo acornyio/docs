@@ -1,0 +1,68 @@
+---
+const { locale } = Astro.locals.starlightRoute
+const isZh = locale === 'zh'
+
+const columns = isZh
+  ? [
+      [
+        { label: '快速开始', href: '/zh/getting-started/quick-start/' },
+        { label: '从微信读书导入', href: '/zh/import-sync/weread/' },
+        { label: '从 Readwise 导入', href: '/zh/import-sync/readwise/' },
+      ],
+      [
+        { label: '复习会话如何运作', href: '/zh/review-recall/how-review-works/' },
+        { label: '间隔重复如何运作', href: '/zh/review-recall/how-spaced-repetition-works/' },
+        { label: '同步到 Obsidian', href: '/zh/export-sync/obsidian/' },
+      ],
+      [
+        { label: '定价', href: '/zh/account-data/pricing/' },
+        { label: '浏览器扩展', href: '/zh/extensions/browser-extension/' },
+        { label: '联系支持', href: '/zh/account-data/contact-support/' },
+      ],
+    ]
+  : [
+      [
+        { label: 'Quick start', href: '/getting-started/quick-start/' },
+        { label: 'Import from WeRead', href: '/import-sync/weread/' },
+        { label: 'Import from Readwise', href: '/import-sync/readwise/' },
+      ],
+      [
+        { label: 'How review sessions work', href: '/review-recall/how-review-works/' },
+        { label: 'How spaced repetition works', href: '/review-recall/how-spaced-repetition-works/' },
+        { label: 'Sync to Obsidian', href: '/export-sync/obsidian/' },
+      ],
+      [
+        { label: 'Pricing', href: '/account-data/pricing/' },
+        { label: 'Browser extension', href: '/extensions/browser-extension/' },
+        { label: 'Contact support', href: '/account-data/contact-support/' },
+      ],
+    ]
+
+const label = isZh ? '常读条目' : 'Most read'
+let number = 0
+---
+
+<section class="docs-home-most" aria-labelledby="docs-home-most-title">
+  <div class="docs-home-section-head">
+    <h2 id="docs-home-most-title">{label}</h2>
+    <span class="docs-home-section-head__rule" aria-hidden="true"></span>
+  </div>
+
+  <div class="docs-home-most__grid">
+    {
+      columns.map((column) => (
+        <ul class="docs-home-most__col" role="list">
+          {column.map((item) => {
+            number += 1
+            return (
+              <li>
+                <span class="num" aria-hidden="true">{String(number).padStart(2, '0')}</span>
+                <a href={item.href}>{item.label}</a>
+              </li>
+            )
+          })}
+        </ul>
+      ))
+    }
+  </div>
+</section>

@@ -1,0 +1,41 @@
+---
+const { locale } = Astro.locals.starlightRoute
+const isZh = locale === 'zh'
+
+const steps = isZh
+  ? [
+      { number: '01', title: '捕获', copy: '保存或导入一条高亮，连同它出自的文章、书籍或文件。' },
+      { number: '02', title: '准备', copy: 'Acorny 让保存的高亮可以进入复习，而不必重新整理。' },
+      { number: '03', title: '复习', copy: '在重读之前先回忆这个想法，再为回忆的结果评分。' },
+      { number: '04', title: '排程', copy: '评分决定下一次间隔：提前、保持，或推后。' },
+    ]
+  : [
+      { number: '01', title: 'Capture', copy: 'Save or import a highlight with the article, book, or file it came from.' },
+      { number: '02', title: 'Prepare', copy: 'Acorny makes the saved highlight eligible for review without extra filing.' },
+      { number: '03', title: 'Review', copy: 'Recall the idea before rereading it, then rate how the recall felt.' },
+      { number: '04', title: 'Schedule', copy: 'The rating moves the next interval sooner, steady, or later.' },
+    ]
+
+const label = isZh ? '每日循环' : 'The daily loop'
+---
+
+<section class="docs-home-loop" aria-labelledby="docs-home-loop-title">
+  <div class="docs-home-loop__inner">
+    <div class="docs-home-section-head">
+      <h2 id="docs-home-loop-title">{label}</h2>
+      <span class="docs-home-section-head__rule" aria-hidden="true"></span>
+    </div>
+
+    <ol class="docs-home-loop__grid">
+      {
+        steps.map((step) => (
+          <li class="docs-home-loop__cell">
+            <span class="num" aria-hidden="true">{step.number}</span>
+            <h3>{step.title}</h3>
+            <p>{step.copy}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

@@ -81,10 +81,10 @@ test('docs build emits SEO and crawler artifacts for docs.acorny.io', async () =
   assert.match(home, /Acorny helps you capture highlights, import existing reading notes, and review important ideas as recall cards with spaced repetition\./)
   assert.match(home, /property="og:image" content="https:\/\/docs\.acorny\.io\/acorny_og-image\.png"/)
   assert.match(home, /rel="shortcut icon" href="\/favicon\.ico"/)
-  assert.match(home, /Last updated:/)
-  assert.match(home, /Built with Starlight/)
+  assert.doesNotMatch(home, /class="docs-footer__legal"[\s\S]{0,300}Built with Starlight/)
 
   const kindleEn = await readDist('import-sync/kindle/index.html')
+  assert.match(kindleEn, /Last updated:/)
   assert.match(kindleEn, /hreflang="zh-CN"/)
   assert.match(kindleEn, /hreflang="en"/)
   assert.match(kindleEn, /hreflang="x-default"/)
@@ -94,30 +94,95 @@ test('docs build emits SEO and crawler artifacts for docs.acorny.io', async () =
   assert.match(notFound, /name="robots" content="noindex"/)
 })
 
-test('docs UI uses the Acorny MarkText-inspired documentation shell', async () => {
+test('article header exposes the resolved git date in visible post metadata', async () => {
+  const kindle = await readDist('import-sync/kindle/index.html')
+  const postMeta = kindle.match(/<p class="docs-post-meta">([\s\S]*?)<\/p>/)
+
+  assert.ok(postMeta, 'expected visible post metadata')
+  assert.match(postMeta[1], /Updated [A-Z][a-z]{2} \d{1,2}, \d{4}/)
+})
+
+test('docs UI uses the Acorny editorial help-center shell', async () => {
   const css = await readBuiltCss()
 
-  assert.match(css, /--acorny-marktext-docs-polish:\s*1/)
-  assert.match(css, /--acorny-marktext-docs-dark-shell:\s*1/)
-  assert.match(css, /--ac-doc-sidebar-width:\s*19rem/)
-  assert.match(css, /--sl-content-width:\s*46rem/)
-  assert.match(css, /\.header-shell/)
-  assert.match(css, /\.docs-section-tabs/)
-  assert.match(css, /\.docs-brand/)
-  assert.match(css, /\.docs-title-stack/)
-  assert.match(css, /\.docs-breadcrumb/)
-  assert.match(css, /\.sl-sidebar/)
-  assert.match(css, /\.sl-markdown-content/)
+  assert.match(css, /--paper:\s*#fbf8f3/)
+  assert.match(css, /--ink:\s*#1f1d1a/)
+  assert.match(css, /--ac-doc-shell-width:\s*70rem/)
+  assert.match(css, /--ac-doc-sidebar-width:\s*13\.5rem/)
+  assert.match(css, /--ac-doc-content-width:\s*39rem/)
+  assert.match(css, /--sl-content-width:\s*var\(--ac-doc-content-width\)/)
   assert.match(css, /--sl-content-margin-inline:\s*0 auto/)
-  assert.match(css, /margin-inline-end:\s*3\.25rem/)
+  assert.match(css, /\.docs-header-top/)
+  assert.match(css, /\.docs-brand-mark/)
+  assert.match(css, /\.docs-home-hero/)
+  assert.match(css, /\.docs-breadcrumb/)
+  assert.match(css, /\.docs-figure/)
+  assert.match(css, /\.docs-table-wrap/)
+  assert.doesNotMatch(css, /--acorny-marktext-docs-polish/)
 
   const home = await readDist('index.html')
-  assert.match(home, /src="\/android-chrome-192x192\.png"/)
-  assert.match(home, /Acorny<\/span>/)
-  assert.match(home, /<span class="docs-brand-section[^"]*">Docs<\/span>/)
-  assert.match(home, /Documentation sections/)
-  assert.match(home, /User docs/)
-  assert.match(home, /class="docs-home-hero__eyebrow"[^>]*>User Documentation<\/p>/)
+  assert.match(home, /class="docs-header-frame"/)
+  assert.match(home, /class="docs-brand-mark"[^>]*>ACORNY<\/span>/)
+  assert.match(home, /<span class="docs-brand-sub">Help Center<\/span>/)
+  assert.match(home, /class="docs-home-hero"/)
+  assert.match(home, /class="docs-home-hero__kicker"[^>]*>ACORNY HELP CENTER<\/p>/)
+  assert.match(home, /Browse the help center/)
+})
+
+test('home section labels do not inherit Starlight heading borders or padding', async () => {
+  const css = await readBuiltCss()
+  const sectionHeadRule = css.match(/\.docs-home-section-head h2[^{]*\{[^}]*\}/)
+
+  assert.ok(sectionHeadRule, 'expected a .docs-home-section-head h2 rule in the built CSS')
+  assert.match(sectionHeadRule[0], /border:\s*0/)
+  assert.match(sectionHeadRule[0], /padding:\s*0/)
+})
+
+test('mobile article hides the default Starlight on-this-page bar', async () => {
+  const css = await readBuiltCss()
+  assert.match(css, /mobile-starlight-toc\{display:none/)
+})
+
+test('sidebar nested items draw a single guide line, not a doubled rule', async () => {
+  const css = await readBuiltCss()
+  assert.match(css, /\.sidebar-content li\{border-inline-start:0/)
+  assert.match(css, /\.sidebar-content a\[aria-current=page\][^{]*\{[^}]*border-inline-start:2px solid var\(--accent\)/)
+})
+
+test('article pagination ends with an accent rule and left-aligns on phones', async () => {
+  const css = await readBuiltCss()
+  const pagerRule = css.match(/\.pagination-links\s*\{[^}]*\}/)
+
+  assert.ok(pagerRule, 'expected a .pagination-links rule in the built CSS')
+  assert.match(pagerRule[0], /border-bottom:\s*1px solid var\(--accent\)/)
+  assert.match(css, /\.pagination-links a\{[^}]*padding:1\.125rem 1\.75rem 1\.25rem/)
+  assert.match(css, /\.pagination-links a\+a\{[^}]*justify-content:start/)
+})
+
+test('missing pages offer real ways back instead of a dead end', async () => {
+  const notFound = await readDist('404.html')
+
+  assert.match(notFound, /class="docs-home-hero__actions"/)
+  assert.match(notFound, /href="\/">\s*Back to home/)
+  assert.match(notFound, /href="\/getting-started\/quick-start\/">\s*Quick start/)
+  assert.doesNotMatch(notFound, /class="docs-home-hero__meta"/)
+})
+
+test('search modal styling uses locale-independent selectors', async () => {
+  const css = await readBuiltCss()
+  const dialogRule = css.match(/site-search dialog\{[^}]*\}/)
+  const inputRule = css.match(/site-search dialog \.pagefind-ui__search-input\{[^}]*\}/)
+
+  assert.ok(dialogRule, 'expected a locale-independent search dialog rule in the built CSS')
+  assert.match(dialogRule[0], /border-radius:\s*0/)
+  assert.match(dialogRule[0], /box-shadow:\s*none/)
+  assert.ok(inputRule, 'expected a locale-independent search input rule in the built CSS')
+  assert.match(inputRule[0], /border:0/)
+  assert.match(inputRule[0], /border-bottom:1px solid var\(--rule\)/)
+  assert.doesNotMatch(css, /dialog\[aria-label=Search\]/)
+
+  const zh = await readDist('zh/import-sync/kindle/index.html')
+  assert.match(zh, /<dialog[^>]*aria-label="搜索"/)
 })
 
 test('docs homepage renders one product-oriented hero heading', async () => {
@@ -127,30 +192,33 @@ test('docs homepage renders one product-oriented hero heading', async () => {
   assert.equal(h1Count, 1)
   assert.match(home, /class="docs-home-hero"/)
   assert.match(home, /Turn highlights into a reviewable reading memory/)
-  assert.match(home, /class="docs-home-hero__lead"/)
+  assert.match(home, /class="docs-home-hero__deck"/)
+  assert.match(home, /class="docs-home-start"/)
+  assert.match(home, /Start here/)
 })
-test('docs homepage renders flow, navigation, callout, and copy target', async () => {
+test('docs homepage renders the editorial catalog, daily loop, and most-read blocks', async () => {
   const home = await readDist('index.html')
-  assert.match(home, /class="docs-home-intro"/)
-  assert.equal((home.match(/class="docs-home-flow__item"/g) ?? []).length, 3)
-  assert.equal((home.match(/class="docs-home-quick__link"/g) ?? []).length, 4)
-  assert.match(home, /class="docs-home-callout docs-home-callout--tip"/)
-  assert.match(home, /data-copy-target="review-loop"/)
-  assert.match(home, /<pre id="review-loop"/)
-  assert.match(home, /aria-live="polite"/)
+  assert.equal((home.match(/class="docs-home-catalog__row"/g) ?? []).length, 7)
+  assert.equal((home.match(/class="docs-home-loop__cell"/g) ?? []).length, 4)
+  assert.equal((home.match(/class="docs-home-most__col"/g) ?? []).length, 3)
+  assert.match(home, /29 entries/)
+  assert.match(home, /The daily loop/)
+  assert.match(home, /Most read/)
+  assert.match(home, /class="docs-footer__legal"/)
+  assert.doesNotMatch(home, /docs-home-intro|docs-home-quick__link|data-copy-target/)
 })
-test('docs homepage uses verified facts and avoids unsupported promises', async () => {
+test('docs homepage keeps claims scoped and routes to canonical task pages', async () => {
   const home = await readDist('index.html')
   for (const text of [
-    'File and local imports',
-    'Connected sync',
-    'Recall cards and ratings',
-    'Self-serve data export is not a public Help Center workflow yet',
-    'Acorny is currently in public beta',
+    'Capture from web pages',
+    'Import your reading notes',
+    'Review with spaced repetition',
+    'href="/getting-started/quick-start/"',
+    'href="/import-sync/overview/"',
+    'href="/review-recall/how-review-works/"',
   ]) {
     assert.match(home, new RegExp(text))
   }
-  assert.match(home, /<table/)
   assert.doesNotMatch(
     home,
     /SM-2|scheduler\.ts|encrypted at rest|within 24 hours|Connect Amazon account|folder watch|The beta is free|export ZIP|JSON \+ Markdown|generic CSV files/i,
@@ -163,18 +231,15 @@ test('docs shell renders synchronized theme toggles', async () => {
   assert.match(source, /starlight-theme/)
   assert.doesNotMatch(home, /<starlight-theme-select>/)
 })
-test('docs shell exposes real tabs and collapsed dense groups', async () => {
+test('docs header exposes guides and developer destinations', async () => {
   const home = await readDist('index.html')
-  const config = await readFile(new URL('../astro.config.mjs', import.meta.url), 'utf8')
-  for (const label of ['User docs', 'Developer docs']) {
+  for (const label of ['Guides', 'Developers']) {
     assert.match(home, new RegExp(`>\\s*${label}\\s*<`))
   }
-  // The old per-section tabs (Importing / Recall cards / …) were replaced by the
-  // two-tab doc-set switcher; make sure they are no longer rendered as tabs.
-  for (const removed of ['Importing', 'Recall cards']) {
-    assert.doesNotMatch(home, new RegExp(`>\\s*${removed}\\s*<`))
-  }
   assert.match(home, /href="https:\/\/acorny\.io\/developers"/)
+  assert.match(home, /class="docs-mobile-drawer"/)
+
+  const config = await readFile(new URL('../astro.config.mjs', import.meta.url), 'utf8')
   assert.match(config, /label: 'Import & Sync',[\s\S]{0,120}collapsed: true/)
   assert.match(config, /label: 'Account & Data',[\s\S]{0,120}collapsed: true/)
 })
@@ -182,6 +247,7 @@ test('phase 3 structured data renders JSON-LD for web pages, breadcrumbs, and ho
   const home = await readDist('index.html')
   assert.match(home, /"@type":"WebPage"/)
   assert.match(home, /"name":"Turn highlights into a reviewable reading memory"/)
+  assert.match(home, /name="theme-color" content="#FBF8F3"/)
   assert.match(home, /"url":"https:\/\/docs\.acorny\.io\/"/)
   assert.match(home, /"@type":"WebSite"/)
   assert.match(home, /"@type":"Organization"/)
@@ -269,6 +335,18 @@ test('required first-wave pages render as static HTML', async () => {
     assert.match(html, /<main/)
     assert.match(html, /Acorny/)
   }
+})
+
+test('editorial markdown renders numbered sections, figure plates, and scrollable tables', async () => {
+  const quickStart = await readDist('getting-started/quick-start/index.html')
+  assert.match(quickStart, /<h2 data-section="01" id="create-or-sign-in-to-your-account"/)
+  assert.match(quickStart, /class="docs-figure"/)
+  assert.match(quickStart, /class="docs-figure__caption"/)
+  assert.match(quickStart, /<img[^>]*step3-list\.png[^>]*width="1000"[^>]*height="700"/)
+  assert.match(quickStart, /class="docs-figure__frame" style="aspect-ratio: 1000 \/ 700/)
+
+  const overview = await readDist('import-sync/overview/index.html')
+  assert.match(overview, /<div class="docs-table-wrap">[\s\S]*?<table/)
 })
 
 test('provider guides include setup-specific instructions', async () => {
@@ -387,10 +465,11 @@ test('zh pages are built with translated titles and content', async () => {
   const zhHome = await readDist('zh/index.html')
   assert.match(zhHome, /把高亮变成可复习的阅读记忆/)
   assert.match(zhHome, /Acorny 帮助中心/)
-  // The zh homepage mirrors the English redesigned shell (components, not the
+  // The zh homepage mirrors the English editorial shell (components, not the
   // old plain-markdown page), so the translated section headings are present.
-  assert.match(zhHome, /每日复习循环/)
-  assert.match(zhHome, /class="docs-home-intro"/)
+  assert.match(zhHome, /每日循环/)
+  assert.match(zhHome, /class="docs-home-body not-content"/)
+  assert.match(zhHome, /浏览帮助中心/)
   assert.doesNotMatch(zhHome, /通用 CSV 文件/)
 })
 

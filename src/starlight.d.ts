@@ -52,3 +52,15 @@ declare module 'virtual:starlight/components/ThemeSelect' {
   const ThemeSelect: any;
   export default ThemeSelect;
 }
+
+declare module 'virtual:starlight/components/MobileMenuToggle' {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const MobileMenuToggle: any;
+  export default MobileMenuToggle;
+}
+
+declare module 'virtual:starlight/components/MobileMenuFooter' {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const MobileMenuFooter: any;
+  export default MobileMenuFooter;
+}

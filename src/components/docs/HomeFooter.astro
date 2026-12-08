@@ -1,0 +1,83 @@
+---
+const { locale } = Astro.locals.starlightRoute
+const isZh = locale === 'zh'
+const year = new Date().getFullYear()
+
+const groups = isZh
+  ? [
+      {
+        title: '指南',
+        links: [
+          { label: '快速开始', href: '/zh/getting-started/quick-start/' },
+          { label: '导入与同步', href: '/zh/import-sync/overview/' },
+          { label: '复习与回顾', href: '/zh/review-recall/how-review-works/' },
+        ],
+      },
+      {
+        title: '账户',
+        links: [
+          { label: '定价', href: '/zh/account-data/pricing/' },
+          { label: '隐私与数据', href: '/zh/account-data/privacy-beta-pricing/' },
+          { label: '联系支持', href: '/zh/account-data/contact-support/' },
+        ],
+      },
+      {
+        title: '其他',
+        links: [
+          { label: '打开 Acorny', href: 'https://acorny.io' },
+          { label: '开发者文档', href: 'https://acorny.io/developers' },
+        ],
+      },
+    ]
+  : [
+      {
+        title: 'Guides',
+        links: [
+          { label: 'Quick start', href: '/getting-started/quick-start/' },
+          { label: 'Import & sync', href: '/import-sync/overview/' },
+          { label: 'Review & recall', href: '/review-recall/how-review-works/' },
+        ],
+      },
+      {
+        title: 'Account',
+        links: [
+          { label: 'Pricing', href: '/account-data/pricing/' },
+          { label: 'Privacy & data', href: '/account-data/privacy-beta-pricing/' },
+          { label: 'Contact support', href: '/account-data/contact-support/' },
+        ],
+      },
+      {
+        title: 'Elsewhere',
+        links: [
+          { label: 'Open Acorny', href: 'https://acorny.io' },
+          { label: 'Developer docs', href: 'https://acorny.io/developers' },
+        ],
+      },
+    ]
+---
+
+<footer class="docs-footer">
+  <div class="docs-footer__inner">
+    <div class="docs-footer__brand">
+      <span translate="no">ACORNY</span>
+      <small>{isZh ? '把读过的留下来' : 'Keep what you read'}</small>
+    </div>
+    <div class="docs-footer__links">
+      {
+        groups.map((group) => (
+          <div class="docs-footer__group">
+            <b>{group.title}</b>
+            {group.links.map((link) => (
+              <a href={link.href} {...(link.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+                {link.label}
+              </a>
+            ))}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+  <div class="docs-footer__legal">
+    <span>© {year} Acorny</span>
+  </div>
+</footer>

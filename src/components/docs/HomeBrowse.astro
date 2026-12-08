@@ -1,0 +1,58 @@
+---
+const { locale } = Astro.locals.starlightRoute
+const isZh = locale === 'zh'
+
+const rows = isZh
+  ? [
+      { title: '入门', desc: '安装扩展、保存第一条高亮，然后开始复习。', href: '/zh/getting-started/quick-start/', count: 3 },
+      { title: '导入与同步', desc: '从阅读应用、文件和已连接服务中带来高亮。', href: '/zh/import-sync/overview/', count: 16 },
+      { title: '导出与同步', desc: '在 Obsidian 或思源笔记中保留一份副本。', href: '/zh/export-sync/obsidian/', count: 2 },
+      { title: '复习与回顾', desc: '复习卡、评分和间隔重复如何配合。', href: '/zh/review-recall/how-review-works/', count: 2 },
+      { title: '扩展与应用', desc: '从浏览器保存，并保持扩展正常运行。', href: '/zh/extensions/browser-extension/', count: 1 },
+      { title: '账户与数据', desc: '安全、隐私、定价，以及如何联系支持。', href: '/zh/account-data/account-security/', count: 4 },
+      { title: '故障排查', desc: '当高亮或同步没有出现时。', href: '/zh/troubleshooting/highlights-not-showing/', count: 1 },
+    ]
+  : [
+      { title: 'Getting started', desc: 'Install the extension, save a first highlight, and open Review.', href: '/getting-started/quick-start/', count: 3 },
+      { title: 'Import & sync', desc: 'Bring in highlights from reading apps, files, and connected services.', href: '/import-sync/overview/', count: 16 },
+      { title: 'Export & sync', desc: 'Keep a copy in Obsidian or SiYuan.', href: '/export-sync/obsidian/', count: 2 },
+      { title: 'Review & recall', desc: 'How recall cards, ratings, and spaced repetition fit together.', href: '/review-recall/how-review-works/', count: 2 },
+      { title: 'Extensions & apps', desc: 'Save from the browser and keep the extension healthy.', href: '/extensions/browser-extension/', count: 1 },
+      { title: 'Account & data', desc: 'Security, privacy, pricing, and reaching support.', href: '/account-data/account-security/', count: 4 },
+      { title: 'Troubleshooting', desc: 'When highlights or sync do not show up.', href: '/troubleshooting/highlights-not-showing/', count: 1 },
+    ]
+
+const total = rows.reduce((sum, row) => sum + row.count, 0)
+const label = isZh ? '浏览帮助中心' : 'Browse the help center'
+const countLabel = isZh ? `${total} 篇` : `${total} entries`
+---
+
+<section class="docs-home-browse" aria-labelledby="docs-home-browse-title">
+  <div class="docs-home-section-head">
+    <h2 id="docs-home-browse-title">{label}</h2>
+    <span class="docs-home-section-head__rule" aria-hidden="true"></span>
+    <span class="docs-home-section-head__count">{countLabel}</span>
+  </div>
+
+  <ul class="docs-home-catalog" role="list">
+    {
+      rows.map((row, index) => (
+        <li>
+          <a class="docs-home-catalog__row" href={row.href}>
+            <span class="num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+            <span>
+              <span class="docs-home-catalog__title">{row.title}</span>
+              <span class="docs-home-catalog__desc">{row.desc}</span>
+            </span>
+            <span class="docs-home-catalog__count" aria-hidden="true">
+              {String(row.count).padStart(2, '0')}
+            </span>
+            <svg class="docs-home-catalog__arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</section>
