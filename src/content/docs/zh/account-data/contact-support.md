@@ -46,6 +46,6 @@ description: 了解在联系 Acorny 支持时应包含哪些信息。
 
 ## 相关页面
 
-- [隐私、数据与 Beta 定价](/zh/account-data/privacy-beta-pricing/)
+- [隐私、数据与定价](/zh/account-data/privacy-beta-pricing/)
 - [定价](/zh/account-data/pricing/)
 - [账户安全](/zh/account-data/account-security/)

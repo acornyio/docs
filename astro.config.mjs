@@ -191,7 +191,7 @@ export default defineConfig({
           translations: { 'zh-CN': '账户与数据' },
           items: [
             { slug: 'account-data/account-security', label: 'Account security', translations: { 'zh-CN': '账户安全' } },
-            { slug: 'account-data/privacy-beta-pricing', label: 'Privacy, data, and beta pricing', translations: { 'zh-CN': '隐私、数据与 Beta 定价' } },
+            { slug: 'account-data/privacy-beta-pricing', label: 'Privacy, data, and pricing', translations: { 'zh-CN': '隐私、数据与定价' } },
             { slug: 'account-data/pricing', label: 'Pricing', translations: { 'zh-CN': '定价' } },
             { slug: 'account-data/contact-support', label: 'Contact support', translations: { 'zh-CN': '联系支持' } },
           ],

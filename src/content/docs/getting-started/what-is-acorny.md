@@ -36,7 +36,7 @@ Use Acorny when you want:
 
 - A highlight library that can receive data from multiple export formats.
 - Review sessions built around recall cards.
-- A public beta product where saved highlights remain central to the experience.
+- A free product: every feature is included, and you never need a credit card.
 - A workflow that can start with files, browser highlights, or connected services.
 
 If you are moving from Readwise, start with [Import from Readwise](/import-sync/readwise/). If you are still comparing tools, read [How review sessions work](/review-recall/how-review-works/) and [How spaced repetition works](/review-recall/how-spaced-repetition-works/).

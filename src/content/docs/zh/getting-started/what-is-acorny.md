@@ -36,7 +36,7 @@ Readwise 普及了收集高亮并重新呈现它们的工作流。Acorny 追随�
 
 - 一个能接收多种导出格式数据的高亮库。
 - 围绕复习卡构建的复习会话。
-- 一款公开测试版（Beta）产品，其中保存的高亮始终是体验的核心。
+- 一款免费产品：包含全部功能，也不需要绑定信用卡。
 - 一种可以从文件、浏览器高亮或已连接的服务开始的工作流。
 
 如果你正在从 Readwise 迁移，请从[从 Readwise 导入](/zh/import-sync/readwise/)开始。如果你仍在比较各款工具，请阅读[复习会话如何运作](/zh/review-recall/how-review-works/)和[间隔重复如何运作](/zh/review-recall/how-spaced-repetition-works/)。

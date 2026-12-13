@@ -464,7 +464,8 @@ test('phase 2 content foundation includes screenshots and expanded search-intent
   assert.match(spacedRepetition, /review interval/)
 
   const pricing = await readDist('account-data/pricing/index.html')
-  assert.match(pricing, /public beta/)
+  assert.match(pricing, /Acorny is free/)
+  assert.match(pricing, /monthly allowance/)
   assert.match(pricing, /saved highlights/)
 
   const support = await readDist('account-data/contact-support/index.html')
@@ -612,4 +613,43 @@ test('thin integration guides match the current import and sync implementation',
   const inoreaderZh = await readDist('zh/import-sync/inoreader/index.html')
   assert.match(inoreaderZh, /OAuth/)
   assert.match(inoreaderZh, /一次性笔记回填/)
+})
+
+async function listBuiltHtml(dir = distDir, prefix = '') {
+  const entries = await readdir(dir, { withFileTypes: true })
+  const files = []
+  for (const entry of entries) {
+    const relativePath = `${prefix}${entry.name}`
+    if (entry.isDirectory()) {
+      files.push(...await listBuiltHtml(new URL(`${entry.name}/`, dir), `${relativePath}/`))
+    } else if (entry.name.endsWith('.html')) {
+      files.push(relativePath)
+    }
+  }
+  return files
+}
+
+// 只看读者能看到的文字：去掉 script / style 与标签属性，避免 URL slug（privacy-beta-pricing）误报
+function visibleText(html) {
+  return html
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<[^>]*>/g, ' ')
+}
+
+// Acorny 已结束公测、免费提供（web PR #426）；App Store 2026-11-27 曾因页面写 beta 按 2.2 拒审
+test('no page tells readers that Acorny is in beta', async () => {
+  const offenders = []
+  for (const file of await listBuiltHtml()) {
+    const text = visibleText(await readDist(file))
+    const hit = /\bbeta\b|公测|测试版/i.exec(text)
+    if (hit) offenders.push(`${file}: ${text.slice(Math.max(0, hit.index - 40), hit.index + 40).replace(/\s+/g, ' ')}`)
+  }
+  assert.deepEqual(offenders, [])
+})
+
+test('zh pricing page says Acorny is free', async () => {
+  const pricing = await readDist('zh/account-data/pricing/index.html')
+  assert.match(pricing, /Acorny 免费使用/)
+  assert.match(pricing, /每月自动重置/)
 })

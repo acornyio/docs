@@ -1,37 +1,37 @@
 ---
 title: Pricing
-description: Understand Acorny's public beta pricing status and what happens to saved highlights.
+description: Acorny is free. See what every account includes and how the monthly AI recall allowance works.
 ---
 
-Acorny is currently in public beta. Pricing may change as the product matures, but saved highlights, notes, and review history remain central to the product experience.
+Acorny is free. There is one plan, every account gets all of it, and you never need to enter payment details.
 
-## Current status
+## What is included
 
-During public beta, Acorny is focused on capture, import, sync, and review workflows. If a pricing page or plan chooser is shown in the product, follow the current in-product information because it is the source of truth for account-specific availability.
+Every account includes every Acorny feature on the web, in the browser extension, and in the mobile app:
 
-This Help Center page explains the expected user-facing principles, not a billing contract.
+- Unlimited highlight saving, and a library for everything you save.
+- Imports from supported reading tools and files. See the [import overview](/import-sync/overview/).
+- Review with spaced repetition, the daily review email, and ratings that sync across your devices.
+- AI recall cards, within a monthly allowance (see below).
 
-## Saved highlights
+## AI recall cards
 
-Your saved highlights are the core data in Acorny. If pricing changes in the future, the product should continue to treat saved highlights as user data that remains accessible under the terms shown at that time.
+Generating AI recall cards from a highlight uses a free monthly allowance that resets automatically. When it runs out, new generations wait until the next reset. You can see the reset date in **Settings** on the web and in the mobile app. Everything else keeps working, including review of the cards you already have.
+
+Cards you have already generated stay in your account and keep coming back for review after the allowance resets.
+
+## Your saved highlights
+
+Your highlights, notes, and review history are your data. They stay accessible and reviewable in your account.
 
 If you are evaluating Acorny before a large migration, start with a small import and confirm the review workflow works for you before importing your full library.
 
-## Beta expectations
-
-Public beta means:
-
-- Some provider integrations may still require setup or may change.
-- Some self-serve account workflows may not be fully available yet.
-- Documentation may be updated as product screens change.
-- Pricing details may be clarified before general availability.
-
 ## Questions about pricing
 
-If you need account-specific pricing help, contact support and include the email address for the account. Do not include passwords, access tokens, or payment details in a support message.
+If you need account-specific help, contact support and include the email address for the account. Do not include passwords, access tokens, or payment details in a support message.
 
 ## Related pages
 
-- [Privacy, data, and beta pricing](/account-data/privacy-beta-pricing/)
+- [Privacy, data, and pricing](/account-data/privacy-beta-pricing/)
 - [Contact support](/account-data/contact-support/)
 - [What is Acorny?](/getting-started/what-is-acorny/)

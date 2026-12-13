@@ -46,6 +46,6 @@ If a screenshot is useful, crop or blur account emails, tokens, private article 
 
 ## Related pages
 
-- [Privacy, data, and beta pricing](/account-data/privacy-beta-pricing/)
+- [Privacy, data, and pricing](/account-data/privacy-beta-pricing/)
 - [Pricing](/account-data/pricing/)
 - [Account security](/account-data/account-security/)
