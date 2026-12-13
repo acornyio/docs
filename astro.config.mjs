@@ -161,6 +161,14 @@ export default defineConfig({
           ],
         },
         {
+          label: 'Integrations',
+          collapsed: true,
+          translations: { 'zh-CN': '集成' },
+          items: [
+            { slug: 'integrations/claude-chatgpt', label: 'Use Acorny in Claude and ChatGPT', translations: { 'zh-CN': '在 Claude 和 ChatGPT 中使用' } },
+          ],
+        },
+        {
           label: 'Review & Recall',
           collapsed: true,
           translations: { 'zh-CN': '复习与回顾' },

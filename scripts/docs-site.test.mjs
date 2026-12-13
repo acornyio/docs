@@ -60,6 +60,7 @@ test('docs build emits SEO and crawler artifacts for docs.acorny.io', async () =
     '/import-sync/inoreader/',
     '/export-sync/obsidian/',
     '/export-sync/siyuan/',
+    '/integrations/claude-chatgpt/',
     '/account-data/privacy-beta-pricing/',
     '/getting-started/what-is-acorny/',
     '/review-recall/how-spaced-repetition-works/',
@@ -70,6 +71,7 @@ test('docs build emits SEO and crawler artifacts for docs.acorny.io', async () =
     '/zh/import-sync/kindle/',
     '/zh/export-sync/obsidian/',
     '/zh/export-sync/siyuan/',
+    '/zh/integrations/claude-chatgpt/',
     '/zh/getting-started/quick-start/',
   ]) {
     assert.match(sitemap, new RegExp(`<loc>https://docs\\.acorny\\.io${route.replaceAll('/', '\\/')}</loc>`))
@@ -316,6 +318,7 @@ test('required first-wave pages render as static HTML', async () => {
     'import-sync/inoreader/index.html',
     'export-sync/obsidian/index.html',
     'export-sync/siyuan/index.html',
+    'integrations/claude-chatgpt/index.html',
     'account-data/privacy-beta-pricing/index.html',
     'getting-started/what-is-acorny/index.html',
     'review-recall/how-spaced-repetition-works/index.html',
@@ -326,6 +329,7 @@ test('required first-wave pages render as static HTML', async () => {
     'zh/import-sync/kindle/index.html',
     'zh/export-sync/obsidian/index.html',
     'zh/export-sync/siyuan/index.html',
+    'zh/integrations/claude-chatgpt/index.html',
     'zh/getting-started/quick-start/index.html',
     'zh/account-data/contact-support/index.html',
   ]
@@ -383,6 +387,18 @@ test('provider guides include setup-specific instructions', async () => {
 
   const obsidianZh = await readDist('zh/export-sync/obsidian/index.html')
   assert.match(obsidianZh, /导出令牌/)
+
+  // Claude / ChatGPT 接入页：MCP 地址、两边的入口名、在 Acorny 里断开的位置
+  const aiApps = await readDist('integrations/claude-chatgpt/index.html')
+  assert.match(aiApps, /https:\/\/api\.acorny\.io\/mcp/)
+  assert.match(aiApps, /Add custom connector/)
+  assert.match(aiApps, /Add custom MCP server/)
+  assert.match(aiApps, /Connected apps/)
+  assert.match(aiApps, /search_highlights/)
+
+  const aiAppsZh = await readDist('zh/integrations/claude-chatgpt/index.html')
+  assert.match(aiAppsZh, /https:\/\/api\.acorny\.io\/mcp/)
+  assert.match(aiAppsZh, /已连接的应用/)
 
   const siyuanZh = await readDist('zh/export-sync/siyuan/index.html')
   assert.match(siyuanZh, /导出令牌/)
