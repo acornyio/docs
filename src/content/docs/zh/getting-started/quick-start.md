@@ -32,9 +32,9 @@ lastUpdated: 2026-07-16
 
 ## 4. 检查你的高亮
 
-返回 Acorny 并打开高亮页面。你保存的高亮应该会连同其来源标题和 URL 一起出现。
+返回 Acorny 并打开书库。你保存的高亮应该会连同其来源标题和 URL 一起出现。
 
-![显示已保存高亮的 Acorny 高亮列表](/images/quick-start/step3-list.png)
+![显示已保存高亮的 Acorny 书库](/images/quick-start/step3-list.png)
 
 如果它没有出现，请刷新页面、确认你登录的是同一个账户，并查看[高亮未显示](/zh/troubleshooting/highlights-not-showing/)。
 

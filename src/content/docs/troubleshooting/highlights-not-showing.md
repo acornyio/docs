@@ -7,7 +7,7 @@ Use this checklist when you expected to see highlights in Acorny but they are mi
 
 ## After saving with the extension
 
-Confirm that you were signed in when you saved the highlight. Reload the Highlights page and check whether the source appears.
+Confirm that you were signed in when you saved the highlight. Reload the Library and check whether the source appears.
 
 ## After importing a file
 

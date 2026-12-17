@@ -58,9 +58,9 @@ After the small import works, run the full migration. Large migrations can make 
 
 ## After import
 
-Imported highlights appear in your Highlights page and can enter review sessions. If an imported highlight already exists, Acorny keeps the existing record instead of creating a duplicate.
+Imported highlights appear in your Library and can enter review sessions. If an imported highlight already exists, Acorny keeps the existing record instead of creating a duplicate.
 
-Open the Highlights page after confirming the import. Search for one book title or article title from the export. Then open Review later to practice recall cards generated from imported highlights.
+Open the Library after confirming the import. Search for one book title or article title from the export. Then open Review later to practice recall cards generated from imported highlights.
 
 ## Troubleshooting
 

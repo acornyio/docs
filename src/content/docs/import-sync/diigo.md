@@ -9,7 +9,7 @@ Diigo can export web annotations as CSV. Some Acorny environments may also expos
 
 ## CSV import
 
-Export your Diigo annotations as CSV, then upload the CSV file in Import Highlights.
+Export your Diigo annotations as CSV, then upload the CSV file on the **Import** page.
 
 ### Export from Diigo
 

@@ -9,8 +9,8 @@ Acorny has three current ways to bring highlights into your library: a one-time 
 
 - **Moving an existing library once:** use a file import or a one-time API import.
 - **Receiving new highlights from a connected service:** connect Instapaper or Inoreader in Extensions & Apps.
-- **Sending highlights from a reader app:** create an Import API token in Acorny Settings, then configure the reader's Readwise-compatible sync.
-- **Sending highlights to a note app:** install the [Obsidian](/export-sync/obsidian/) or [SiYuan](/export-sync/siyuan/) plugin and create an export token in Acorny Settings.
+- **Sending highlights from a reader app:** create an Import API token in Acorny under **Settings → Connections & tokens**, then configure the reader's Readwise-compatible sync.
+- **Sending highlights to a note app:** install the [Obsidian](/export-sync/obsidian/) or [SiYuan](/export-sync/siyuan/) plugin and create an export token in Acorny under **Settings → Connections & tokens**.
 
 ## Current source matrix
 
@@ -42,7 +42,7 @@ Instapaper and Inoreader appear as connection cards in Extensions & Apps. After 
 
 ### Reader app sync
 
-Koodo Reader, Moon+ Reader, and Readest are configured inside the reader app. Create an Import API token in Acorny Settings and paste the documented URL and token into that app's Readwise integration settings. These reader apps do not appear as connected provider cards in Acorny.
+Koodo Reader, Moon+ Reader, and Readest are configured inside the reader app. Create an Import API token in Acorny under **Settings → Connections & tokens** and paste the documented URL and token into that app's Readwise integration settings. These reader apps do not appear as connected provider cards in Acorny.
 
 ## After highlights arrive
 

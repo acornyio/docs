@@ -9,7 +9,7 @@ Diigo 可以将网页批注导出为 CSV。某些 Acorny 环境可能也会显�
 
 ## CSV 导入
 
-将你的 Diigo 批注导出为 CSV，然后在 Import Highlights 中上传该 CSV 文件。
+将你的 Diigo 批注导出为 CSV，然后在**导入**页面上传该 CSV 文件。
 
 ### 从 Diigo 导出
 

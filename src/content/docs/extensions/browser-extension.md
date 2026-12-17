@@ -32,7 +32,7 @@ The popup shows the selected text before you save it, so check that the passage 
 
 ## 3. Confirm the highlight reached your library
 
-Open Acorny and check the Highlights list. The saved passage should appear with its source context. If it is present, capture is working and the highlight is ready for the [review workflow](/review-recall/how-review-works/).
+Open Acorny and check your Library. The saved passage should appear with its source context. If it is present, capture is working and the highlight is ready for the [review workflow](/review-recall/how-review-works/).
 
 ![Acorny highlights list showing saved highlights](/images/quick-start/step3-list.png)
 

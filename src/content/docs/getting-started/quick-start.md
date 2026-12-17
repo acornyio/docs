@@ -32,7 +32,7 @@ Choose a passage that can stand on its own. A useful first highlight is usually 
 
 ## 4. Check your highlights
 
-Return to Acorny and open the Highlights page. Your saved highlight should appear with its source title and URL.
+Return to Acorny and open the Library. Your saved highlight should appear with its source title and URL.
 
 ![Acorny highlights list showing saved highlights](/images/quick-start/step3-list.png)
 

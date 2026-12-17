@@ -32,9 +32,9 @@ description: 安装 Acorny 浏览器扩展，保存网页高亮，并确认内�
 
 ## 3. 确认高亮已进入你的库
 
-打开 Acorny 并查看 Highlights 列表。刚保存的段落应当连同来源信息一起出现。只要能看到它，说明捕获链路正常，这条高亮也可以进入[复习流程](/zh/review-recall/how-review-works/)。
+打开 Acorny 并查看书库。刚保存的段落应当连同来源信息一起出现。只要能看到它，说明捕获链路正常，这条高亮也可以进入[复习流程](/zh/review-recall/how-review-works/)。
 
-![Acorny 高亮列表中显示已保存的高亮](/images/quick-start/step3-list.png)
+![Acorny 书库中显示已保存的高亮](/images/quick-start/step3-list.png)
 
 ## 权限
 

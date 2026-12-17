@@ -35,7 +35,7 @@ Use the rating that describes recall before rereading the original highlight. If
 
 Not every saved highlight appears in Review immediately. A highlight can be in your library before it becomes due as a recall card. This is normal.
 
-Acorny may also mix due cards with newer material so your library does not stay invisible. If Review says you are caught up, check the Highlights page to confirm the highlights exist, then return later when cards are due.
+Acorny may also mix due cards with newer material so your library does not stay invisible. If Review says you are caught up, check the Library to confirm the highlights exist, then return later when cards are due.
 
 ## What makes a good review card
 
@@ -54,7 +54,7 @@ When possible, save one idea per highlight.
 
 Imported highlights can enter the same review system as extension-saved highlights. A large import may add many new candidates at once, but they do not all need to appear in one session. Acorny schedules review work so the library can become reviewable over time.
 
-If you import thousands of highlights, start by checking the Highlights page and provider guide. Then review in normal sessions instead of trying to process the whole import manually.
+If you import thousands of highlights, start by checking the Library and provider guide. Then review in normal sessions instead of trying to process the whole import manually.
 
 ## Related pages
 

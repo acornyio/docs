@@ -47,6 +47,21 @@ When a highlight enters Acorny, it belongs to a source. The source may be a web 
 
 After that, the highlight can appear in your library and become eligible for review. Review sessions show recall cards so you practice remembering the idea. Your rating tells Acorny whether the card should return sooner or wait for a longer review interval.
 
+## Finding highlights in your Library
+
+Open **Library** in the sidebar to see everything you have saved. It has three views:
+
+- **All highlights**: every highlight, newest first, with search and filters. Select a highlight to read it next to the list on wide screens, or on its own page on a phone.
+- **Sources**: highlights grouped by the book, article, or feed they came from.
+- **Tags**: every tag with how many highlights use it and when it was last used. Sort by most used, A–Z, or recent, and filter by name.
+
+To manage a tag, open its **⋯** menu in the Tags view:
+
+- **Rename** the tag. If another tag already has that name, Acorny offers to merge them instead.
+- **Merge into…** another tag. Its highlights move to the tag you choose, and highlights that already had both keep just one.
+- **Show highlights** with that tag.
+- **Delete tag…** removes the tag from its highlights. The highlights, their notes, and their recall cards stay as they are.
+
 ## When Acorny may not be the right tool
 
 Acorny is not a general bookmark manager, a full writing workspace, or a replacement for every reader app. It does not promise that every field from every third-party export will transfer. Provider-specific guides explain what Acorny can preserve for each source.

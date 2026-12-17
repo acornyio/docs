@@ -34,7 +34,7 @@ The exporter runs in your browser. Acorny does not store your WeRead credentials
 5. Review the preview counts and sample records.
 6. Choose Confirm import.
 
-Imported WeRead highlights appear in your Highlights page and can enter review sessions.
+Imported WeRead highlights appear in your Library and can enter review sessions.
 
 ## Notes and thoughts
 
