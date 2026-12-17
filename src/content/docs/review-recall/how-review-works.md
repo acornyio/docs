@@ -15,18 +15,33 @@ When a session starts, focus on one card at a time. Read the prompt, pause, and 
 
 ## Rating buttons
 
-After answering a card, rate how well you remembered it. Higher ratings tell Acorny the card can wait longer before appearing again. Lower ratings tell Acorny to bring it back sooner.
+Your rating decides when the card returns. Which buttons you see depends on the kind of card.
 
-Use the buttons as scheduling feedback:
+### Cards that ask you something
 
-| If recall felt... | Choose... | Why |
+Question cards, AI recall cards, cloze cards, and reverse cards hide the answer first. After you reveal it, there are two buttons:
+
+| Your answer was... | Choose... | What happens |
 | --- | --- | --- |
-| Missing or wrong | Again | The card should return soon. |
-| Slow or partial | Hard | The idea is not stable yet. |
-| Mostly correct | Good | The card can wait longer. |
-| Immediate and clear | Easy | The review interval can grow more. |
+| Wrong, missing, or only partly right | Forgot | You see the card once more in this session, and it returns within about a week, often the next few days. |
+| Right | Remembered | The card waits longer than last time, up to 180 days. |
 
-Each button shows when the card will come back if you choose it, for example `1 d` or `4 d`. You can also press the number keys `1`–`4`. The exact interval can change as Acorny improves review behavior, but the meaning stays the same: lower confidence means sooner review, higher confidence means later review.
+If you got only part of the answer, choose **Forgot**. Counting a partial answer as remembered pushes the card further away before you know it.
+
+On the web, press `1` for Forgot and `3` for Remembered.
+
+### Cards that show the whole passage
+
+A highlight without a question shows its full text, so there is no answer to get right or wrong. These cards keep four buttons:
+
+| The passage felt... | Choose... | What happens |
+| --- | --- | --- |
+| New, as if you had never read it | Again | You see it once more in this session, and it returns the next day. |
+| Vaguely familiar | Hard | It returns a little later than last time. |
+| Familiar | Good | It waits longer. |
+| Obvious | Easy | It waits the longest. |
+
+On the web, each of these buttons shows when the card will come back if you choose it, for example `1 d` or `4 d`. You can also press `1` to `4`.
 
 ## Card actions
 

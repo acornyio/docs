@@ -22,14 +22,19 @@ This loop works best when highlights contain complete ideas. A full sentence is 
 
 The rating buttons are not a grade. They are feedback for scheduling.
 
-| Rating meaning | When to use it | Scheduling effect |
-| --- | --- | --- |
-| Forgot | You could not recall the idea | Bring the card back sooner |
-| Hard | You remembered only after effort or with missing details | Keep the review interval short |
-| Good | You remembered the main idea | Increase the review interval |
-| Easy | The idea felt obvious and stable | Increase the interval more |
+Cards that ask you something (question, AI recall, cloze, and reverse cards) have two buttons: **Forgot** and **Remembered**. A partly right answer counts as Forgot.
+
+Cards that show the whole passage have four: Again, Hard, Good, and Easy. See [Rating buttons](/review-recall/how-review-works/#rating-buttons) for when to use each one.
 
 Use the rating that describes recall before rereading the original highlight. If you reread first, the card will feel easier than it actually was.
+
+## How the next date is chosen
+
+For cards that ask you something, Acorny uses FSRS, an open-source scheduling algorithm. It looks at every rating you have given that card and estimates how fast you are forgetting it. The card returns when you still have about a 90% chance of remembering.
+
+If you remember a new card every time it is due, the waits are roughly 2 days, 11 days, 6 weeks, then 5 months. They never go past 180 days. Forgetting it once shortens the wait to a week or less, and it grows again from there.
+
+Cards that show the whole passage use a simpler rule based on SM-2: each rating stretches or resets the previous interval.
 
 ## Why some highlights appear later
 
