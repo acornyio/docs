@@ -50,6 +50,7 @@ Everything you can do with the current card is in the **⋯** (More actions) men
 - **Edit card** (shortcut `E`) to change the prompt or answer.
 - **AI active recall** to draft question-and-answer cards from the highlight. The menu shows how many credits you have left.
 - **View source highlight** (on AI-drafted cards) to open the highlight the card came from, and **View original** to open the page it was saved from.
+- **Similar highlights** to see related highlights from the rest of your library. It opens the highlight's page in a new tab, scrolled to its Similar highlights section, so your review session stays where you left it. The item appears only after the answer is shown, because related highlights often contain the answer. If you have not turned similar highlights on yet, that section lets you turn it on.
 - **Copy text** and **Share as image**.
 - **Delete highlight…**, which asks for confirmation first.
 
