@@ -52,7 +52,7 @@ Everything you can do with the current card is in the **⋯** (More actions) men
 - **View source highlight** (on AI-drafted cards) to open the highlight the card came from, and **View original** to open the page it was saved from.
 - **Similar highlights** to see related highlights from the rest of your library. It opens the highlight's page in a new tab, scrolled to its Similar highlights section, so your review session stays where you left it. The item appears only after the answer is shown, because related highlights often contain the answer. If you have not turned similar highlights on yet, that section lets you turn it on.
 - **Copy text** and **Share as image**.
-- **Delete highlight…**, which asks for confirmation first.
+- **Delete highlight…**, which asks for confirmation first. On a question-and-answer card this is **Delete Q&A card…** instead: it deletes only that card and keeps the highlight, its note, and its other cards. To delete the highlight itself, open it with **View source highlight** and delete it there.
 
 Use **← Today** at the top of the page to leave a session. Cards you have already rated keep their new schedule.
 
