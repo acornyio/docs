@@ -13,6 +13,15 @@ Open **Today** to see how many cards are due, then choose **Start daily review**
 
 When a session starts, focus on one card at a time. Read the prompt, pause, and answer from memory before checking the source text. If you immediately reread the original highlight, the rating will be less accurate because recognition is easier than recall.
 
+### Change how many cards you get each day
+
+Acorny schedules up to 20 cards a day by default. To change that:
+
+- **In the mobile app:** open **Me**, choose **Daily review limit**, and pick 5, 10, 20, 30, or 50 cards. Your choice is saved right away. This needs an app version that shows **Daily review limit** under **Me**; if you don't see it, update the app.
+- **On the web:** open **Settings**, enter any number from 1 to 100 in **Daily Review Limit**, and save.
+
+Both change the same account setting. If you haven't rated any cards today, the new number applies today. If you've already started, today's cards stay as they are and the new number applies tomorrow.
+
 ## Rating buttons
 
 Your rating decides when the card returns. Which buttons you see depends on the kind of card.
