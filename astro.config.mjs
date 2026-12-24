@@ -148,6 +148,7 @@ export default defineConfig({
             { slug: 'import-sync/instapaper', label: 'Sync from Instapaper', translations: { 'zh-CN': '从 Instapaper 同步' } },
             { slug: 'import-sync/inoreader', label: 'Sync from Inoreader', translations: { 'zh-CN': '从 Inoreader 同步' } },
             { slug: 'import-sync/manual-sync', label: 'Run a manual sync', translations: { 'zh-CN': '运行手动同步' } },
+            { slug: 'import-sync/edit-sources', label: 'Edit or merge sources', translations: { 'zh-CN': '编辑或合并来源' } },
             { slug: 'import-sync/troubleshooting', label: 'Troubleshoot import and sync issues', translations: { 'zh-CN': '排查导入与同步问题' } },
           ],
         },
