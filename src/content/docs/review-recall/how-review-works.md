@@ -52,6 +52,10 @@ A highlight without a question shows its full text, so there is no answer to get
 
 On the web, each of these buttons shows when the card will come back if you choose it, for example `1 d` or `4 d`. You can also press `1` to `4`.
 
+## Tags on cards
+
+If a highlight has tags, its review card shows them. On the web, tags are always visible. In the mobile app, tags sit at the bottom of the card, and on cards that ask you something the app shows them only after you reveal the answer, because a tag can give the answer away. If a tagged highlight shows no tags in the app after you reveal the answer, update the app.
+
 ## Card actions
 
 Everything you can do with the current card is in the **⋯** (More actions) menu at the top right of the card:
